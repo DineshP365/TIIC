@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Hub | TIIC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #0056b3;
+            --secondary: #003366;
+            --accent: #00a0e9;
+            --dark: #222;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fff;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+        }
+        
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-center h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        nav.scrolled {
+            padding: 15px 0;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        /* Hero Section */
+        .startup-hero {
+            height: 60vh;
+            min-height: 500px;
+            background: linear-gradient(135deg, rgba(0, 86, 179, 0.8), rgba(0, 51, 102, 0.9)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            margin-top: 80px;
+        }
+        
+        .startup-hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+        
+        .startup-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .startup-hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+        }
+        
+        /* Features Section */
+        .features {
+            background: var(--light);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        /* Workspace Section */
+        .workspace {
+            background: white;
+        }
+        
+        .workspace-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .workspace-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .workspace-img img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .workspace-img:hover img {
+            transform: scale(1.05);
+        }
+        
+        .workspace-features {
+            margin-top: 30px;
+        }
+        
+        .workspace-feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .workspace-feature i {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+        
+        /* Mentorship Section */
+        .mentorship {
+            background: var(--light);
+        }
+        
+        .mentors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .mentor-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .mentor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .mentor-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .mentor-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .mentor-card:hover .mentor-img img {
+            transform: scale(1.1);
+        }
+        
+        .mentor-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .mentor-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+        
+        .mentor-info p {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .mentor-expertise {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Growth Path Section */
+        .growth-path {
+            background: white;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: var(--primary);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 20px 40px;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .timeline-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background: var(--light);
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial-slide {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            display: none;
+        }
+        
+        .testimonial-slide.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--dark);
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .testimonial-text:before,
+        .testimonial-text:after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--primary);
+            opacity: 0.3;
+            position: absolute;
+        }
+        
+        .testimonial-text:before {
+            top: -20px;
+            left: -10px;
+        }
+        
+        .testimonial-text:after {
+            bottom: -40px;
+            right: -10px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin: 0;
+        }
+        
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            background: #ccc;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .cta h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .cta h2:after {
+            background: white;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .cta p {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .cta-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .cta .btn-outline {
+            border-color: white;
+            color: white;
+        }
+        
+        .cta .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            color: white;
+        }
+        
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .footer-col p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            text-align: center;
+        }
+        
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+        
+        .footer-links-bottom {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links-bottom a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links-bottom a:hover {
+            color: white;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .workspace-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .workspace-img {
+                order: -1;
+            }
+            
+            .timeline:before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 0;
+                text-align: left;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-dot {
+                left: 10px !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .startup-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .cta-btns {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .startup-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .startup-hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/40x40/0056b3/ffffff?text=TIIC" alt="TIIC Logo">
+                <h1>TIIC</h1>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                
+                <li class="dropdown">
+                    <a href="../pages/about.html">About <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="../pages/about.html#overview">Overview</a>
+                        <a href="../pages/about.html#founder">Founder Message</a>
+                        <a href="../pages/about.html#leadership">Leadership</a>
+                        <a href="../pages/about.html#members">TIIC Members</a>
+                        <a href="../pages/about.html#team">TIIC Team</a>
+                        <a href="../pages/about.html#partners">Partners</a>
+                    </div>
+                </li>
+                
+                <li class="dropdown">
+                    <a href="./pages/programs.html">Programs <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="../programs/internshipHub.html">Internship Hub</a>
+                        <a href="../programs/startupHub.html">Startup Hub</a>
+                        <a href="./pages/programs.html#programs">Networking Events</a>
+                        <a href="./pages/programs.html#programs">Hackathons</a>
+                        <a href="./pages/programs.html#programs">Annual TIIC Summit</a>
+                    </div>
+                </li>
+                
+                <li><a href="#">Collaborations</a></li>
+                
+                <li class="dropdown">
+                    <a href="#">Media <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#">Events</a>
+                        <a href="#">News</a>
+                        <a href="#">Press Release</a>
+                        <a href="#">Gallery</a>
+                        <a href="#">Videos</a>
+                    </div>
+                </li>
+                
+                <li class="dropdown">
+                    <a href="#">Careers <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#">Join Us</a>
+                        <a href="#">Partner with us</a>
+                        <a href="#">Life with TIIC</a>
+                    </div>
+                </li>
+                
+                <li><a href="#">Resource Center</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="startup-hero">
+        <div class="container">
+            <div class="startup-hero-content">
+                <h1>Startup Hub</h1>
+                <p>Launch and scale your startup with TIIC's comprehensive support ecosystem, from workspace to funding to global expansion.</p>
+                <a href="#apply" class="btn">Apply Now</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="text-center">
+                <h2>Why Join Our Startup Hub?</h2>
+                <p>We provide everything early-stage startups need to grow and succeed</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card animate__animated animate__fadeIn">
+                    <div class="feature-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Premium Workspace</h3>
+                    <p>State-of-the-art office space with all amenities, meeting rooms, and high-speed internet in the heart of the innovation district.</p>
+                </div>
+                
+                <div class="feature-card animate__animated animate__fadeIn animate__delay-1s">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Powerful Network</h3>
+                    <p>Access to our network of 500+ investors, corporate partners, and fellow entrepreneurs across various industries.</p>
+                </div>
+                
+                <div class="feature-card animate__animated animate__fadeIn animate__delay-2s">
+                    <div class="feature-icon">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <h3>Growth Roadmap</h3>
+                    <p>Customized guidance through each stage of your startup journey with clear milestones and support systems.</p>
+                </div>
+                
+                <div class="feature-card animate__animated animate__fadeIn">
+                    <div class="feature-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Expert Mentorship</h3>
+                    <p>One-on-one mentorship from successful founders, industry experts, and investors who've been in your shoes.</p>
+                </div>
+                
+                <div class="feature-card animate__animated animate__fadeIn animate__delay-1s">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Global Expansion</h3>
+                    <p>International market access through our global partner network in 15+ countries.</p>
+                </div>
+                
+                <div class="feature-card animate__animated animate__fadeIn animate__delay-2s">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Funding Support</h3>
+                    <p>Access to seed funding, investor introductions, and guidance on fundraising strategies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Workspace Section -->
+    <section class="workspace">
+        <div class="container">
+            <div class="workspace-content">
+                <div>
+                    <h2>Innovation Workspace</h2>
+                    <p>Our 20,000 sq ft facility is designed to foster collaboration and productivity. Enjoy modern amenities in a creative environment that helps startups thrive.</p>
+                    
+                    <div class="workspace-features">
+                        <div class="workspace-feature">
+                            <i class="fas fa-wifi"></i>
+                            <div>
+                                <h4>High-Speed Internet</h4>
+                                <p>Enterprise-grade connectivity throughout the space</p>
+                            </div>
+                        </div>
+                        
+                        <div class="workspace-feature">
+                            <i class="fas fa-coffee"></i>
+                            <div>
+                                <h4>Community Areas</h4>
+                                <p>Breakout spaces, cafeterias, and relaxation zones</p>
+                            </div>
+                        </div>
+                        
+                        <div class="workspace-feature">
+                            <i class="fas fa-microphone"></i>
+                            <div>
+                                <h4>Event Spaces</h4>
+                                <p>Auditoriums and meeting rooms for your needs</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="btn">Take a Virtual Tour</a>
+                </div>
+                
+                <div class="workspace-img">
+                    <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" alt="TIIC Workspace">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Mentorship Section -->
+    <section class="mentorship">
+        <div class="container">
+            <div class="text-center">
+                <h2>Our Mentor Network</h2>
+                <p>Learn from the best in the industry across all functional areas</p>
+            </div>
+            
+            <div class="mentors-grid">
+                <div class="mentor-card animate__animated animate__fadeIn">
+                    <div class="mentor-img">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="David Chen">
+                    </div>
+                    <div class="mentor-info">
+                        <h3>David Chen</h3>
+                        <p>Former Google PM</p>
+                        <p class="mentor-expertise">Product Strategy & Growth</p>
+                    </div>
+                </div>
+                
+                <div class="mentor-card animate__animated animate__fadeIn animate__delay-1s">
+                    <div class="mentor-img">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Sarah Johnson">
+                    </div>
+                    <div class="mentor-info">
+                        <h3>Sarah Johnson</h3>
+                        <p>VC Partner</p>
+                        <p class="mentor-expertise">Fundraising & Pitching</p>
+                    </div>
+                </div>
+                
+                <div class="mentor-card animate__animated animate__fadeIn animate__delay-2s">
+                    <div class="mentor-img">
+                        <img src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1467&q=80" alt="Michael Rodriguez">
+                    </div>
+                    <div class="mentor-info">
+                        <h3>Michael Rodriguez</h3>
+                        <p>Tech Founder</p>
+                        <p class="mentor-expertise">Scaling Startups</p>
+                    </div>
+                </div>
+                
+                <div class="mentor-card animate__animated animate__fadeIn">
+                    <div class="mentor-img">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Emily Zhang">
+                    </div>
+                    <div class="mentor-info">
+                        <h3>Emily Zhang</h3>
+                        <p>Marketing Expert</p>
+                        <p class="mentor-expertise">Go-to-Market Strategy</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 50px;">
+                <a href="#" class="btn">Meet All Mentors</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Growth Path Section -->
+    <section class="growth-path">
+        <div class="container">
+            <div class="text-center">
+                <h2>Your Growth Path</h2>
+                <p>We guide startups through every stage of development</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item animate__animated animate__fadeIn">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Validation Stage</h3>
+                        <p>Refine your idea, build MVP, and validate market need with our lean startup methodology support.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item animate__animated animate__fadeIn animate__delay-1s">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Launch Stage</h3>
+                        <p>Access seed funding, legal support, and go-to-market strategy to successfully launch.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item animate__animated animate__fadeIn animate__delay-2s">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Growth Stage</h3>
+                        <p>Scale your operations, expand your team, and optimize processes for rapid growth.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item animate__animated animate__fadeIn">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Expansion Stage</h3>
+                        <p>Enter new markets through our global network and prepare for Series A funding.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="text-center">
+                <h2>Success Stories</h2>
+                <p>Hear from startups that grew with TIIC</p>
+            </div>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial-slide active">
+                    <div class="testimonial-text">
+                        TIIC provided everything we needed to go from concept to Series A. The mentorship, network, and workspace were game-changers for our AI startup.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sarah Johnson">
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>CEO, TechNova Solutions</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-slide">
+                    <div class="testimonial-text">
+                        Through TIIC, we met our lead investor and three key hires. The ecosystem they've built is unparalleled for early-stage startups.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
+                        </div>
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Founder, GreenTech Innovations</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-slide">
+                    <div class="testimonial-text">
+                        The structured growth path helped us avoid common startup pitfalls. We went from 2 to 20 employees in 12 months with TIIC's guidance.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Priya Patel">
+                        </div>
+                        <div class="author-info">
+                            <h4>Priya Patel</h4>
+                            <p>Co-Founder, HealthTech AI</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-nav">
+                    <div class="testimonial-dot active" data-slide="0"></div>
+                    <div class="testimonial-dot" data-slide="1"></div>
+                    <div class="testimonial-dot" data-slide="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta" id="apply">
+        <div class="container">
+            <h2>Ready to Accelerate Your Startup?</h2>
+            <p>Applications are reviewed on a rolling basis. Join the next cohort of innovative startups.</p>
+            
+            <div class="cta-btns">
+                <a href="#" class="btn">Apply Now</a>
+                <a href="#" class="btn btn-outline">Schedule Consultation</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>About TIIC</h3>
+                    <p>The Technology & Innovation Incubation Center fosters technological advancement and entrepreneurship through comprehensive support programs.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="programs.html">Programs</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Programs</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Startup Hub</a></li>
+                        <li><a href="#">Internship Hub</a></li>
+                        <li><a href="#">Networking Events</a></li>
+                        <li><a href="#">Annual Summit</a></li>
+                        <li><a href="#">Collaborations</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Innovation Drive, Tech Park, Silicon Valley, CA 94025</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@tiic.org</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-links-bottom">
+                    <a href="#">About TIIC</a>
+                    <a href="#">Press Releases</a>
+                    <a href="#">Work with TIIC</a>
+                    <a href="#">Disclaimer</a>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Contact Us</a>
+                </div>
+                <p>Copyright © TIIC 2025 | Designed & Developed by TIIC</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Navigation scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Testimonial slider
+        const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+        const testimonialDots = document.querySelectorAll('.testimonial-dot');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            testimonialSlides.forEach(slide => slide.classList.remove('active'));
+            testimonialDots.forEach(dot => dot.classList.remove('active'));
+            
+            testimonialSlides[index].classList.add('active');
+            testimonialDots[index].classList.add('active');
+            currentSlide = index;
+        }
+        
+        testimonialDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showSlide(index));
+        });
+        
+        // Auto slide change
+        setInterval(() => {
+            let nextSlide = (currentSlide + 1) % testimonialSlides.length;
+            showSlide(nextSlide);
+        }, 5000);
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Intersection Observer for scroll animations
+        const animateElements = document.querySelectorAll('.animate__animated');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const animation = entry.target.getAttribute('class').split('animate__')[1].split(' ')[0];
+                    entry.target.classList.add(`animate__${animation}`);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        animateElements.forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>

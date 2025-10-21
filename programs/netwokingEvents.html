@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Networking Events | TIIC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #0056b3;
+            --secondary: #003366;
+            --accent: #00a0e9;
+            --dark: #222;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fff;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+        }
+        
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-center h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        nav.scrolled {
+            padding: 15px 0;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        /* Hero Section */
+        .events-hero {
+            height: 60vh;
+            min-height: 500px;
+            background: linear-gradient(135deg, rgba(0, 86, 179, 0.8), rgba(0, 51, 102, 0.9)), url('https://images.unsplash.com/photo-1431540015161-0bf868a2d407?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            margin-top: 80px;
+        }
+        
+        .events-hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+        
+        .events-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .events-hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+        }
+        
+        /* Event Types */
+        .event-types {
+            background: var(--light);
+        }
+        
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .type-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .type-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .type-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .type-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .type-card:hover .type-img img {
+            transform: scale(1.1);
+        }
+        
+        .type-content {
+            padding: 25px;
+        }
+        
+        .type-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .type-stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .type-stat {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .type-stat i {
+            margin-right: 5px;
+            color: var(--primary);
+        }
+        
+        /* Upcoming Events */
+        .upcoming-events {
+            background: white;
+        }
+        
+        .events-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .event-item {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+            align-items: center;
+        }
+        
+        .event-date {
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .event-date .day {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        
+        .event-date .month {
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+        
+        .event-details {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 10px;
+        }
+        
+        .event-details h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .event-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .event-meta-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .event-meta-item i {
+            margin-right: 5px;
+            color: var(--primary);
+        }
+        
+        /* Past Events */
+        .past-events {
+            background: var(--light);
+        }
+        
+        .past-events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .past-event-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .past-event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .past-event-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .past-event-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .past-event-card:hover .past-event-img img {
+            transform: scale(1.1);
+        }
+        
+        .past-event-content {
+            padding: 20px;
+        }
+        
+        .past-event-date {
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .past-event-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .past-event-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Testimonials */
+        .event-testimonials {
+            background: white;
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial-slide {
+            background: var(--light);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            display: none;
+        }
+        
+        .testimonial-slide.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--dark);
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .testimonial-text:before,
+        .testimonial-text:after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--primary);
+            opacity: 0.3;
+            position: absolute;
+        }
+        
+        .testimonial-text:before {
+            top: -20px;
+            left: -10px;
+        }
+        
+        .testimonial-text:after {
+            bottom: -40px;
+            right: -10px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin: 0;
+        }
+        
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            background: #ccc;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .cta h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .cta h2:after {
+            background: white;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .cta p {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .cta-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .cta .btn-outline {
+            border-color: white;
+            color: white;
+        }
+        
+        .cta .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            color: white;
+        }
+        
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .footer-col p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            text-align: center;
+        }
+        
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+        
+        .footer-links-bottom {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links-bottom a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links-bottom a:hover {
+            color: white;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .event-item {
+                grid-template-columns: 1fr;
+            }
+            
+            .event-date {
+                max-width: 100px;
+                margin: 0 auto 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .events-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .cta-btns {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .events-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .events-hero p {
+                font-size: 1rem;
+            }
+            
+            .event-meta {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/40x40/0056b3/ffffff?text=TIIC" alt="TIIC Logo">
+                <h1>TIIC</h1>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                
+                <li class="dropdown">
+                    <a href="../pages/about.html">About <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="../pages/about.html#overview">Overview</a>
+                        <a href="../pages/about.html#founder">Founder Message</a>
+                        <a href="../pages/about.html#leadership">Leadership</a>
+                        <a href="../pages/about.html#members">TIIC Members</a>
+                        <a href="../pages/about.html#team">TIIC Team</a>
+                        <a href="../pages/about.html#partners">Partners</a>
+                    </div>
+                </li>
+                
+                <li class="dropdown">
+                    <a href="./pages/programs.html">Programs <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="../programs/internshipHub.html">Internship Hub</a>
+                        <a href="../programs/startupHub.html">Startup Hub</a>
+                        <a href="./pages/programs.html#programs">Networking Events</a>
+                        <a href="./pages/programs.html#programs">Hackathons</a>
+                        <a href="./pages/programs.html#programs">Annual TIIC Summit</a>
+                    </div>
+                </li>
+                
+                <li><a href="#">Collaborations</a></li>
+                
+                <li class="dropdown">
+                    <a href="#">Media <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#">Events</a>
+                        <a href="#">News</a>
+                        <a href="#">Press Release</a>
+                        <a href="#">Gallery</a>
+                        <a href="#">Videos</a>
+                    </div>
+                </li>
+                
+                <li class="dropdown">
+                    <a href="#">Careers <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#">Join Us</a>
+                        <a href="#">Partner with us</a>
+                        <a href="#">Life with TIIC</a>
+                    </div>
+                </li>
+                
+                <li><a href="#">Resource Center</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="events-hero">
+        <div class="container">
+            <div class="events-hero-content">
+                <h1>Networking Events</h1>
+                <p>Connect, collaborate, and grow with TIIC's vibrant community of innovators, investors, and industry leaders.</p>
+                <a href="#upcoming" class="btn">View Upcoming Events</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Event Types -->
+    <section class="event-types">
+        <div class="container">
+            <div class="text-center">
+                <h2>Our Event Formats</h2>
+                <p>Different ways to connect with the TIIC innovation ecosystem</p>
+            </div>
+            
+            <div class="types-grid">
+                <div class="type-card animate__animated animate__fadeIn">
+                    <div class="type-img">
+                        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" alt="Pitch Nights">
+                    </div>
+                    <div class="type-content">
+                        <h3>Pitch Nights</h3>
+                        <p>Startups present to investors and get real-time feedback in a fast-paced environment.</p>
+                        <div class="type-stats">
+                            <div class="type-stat">
+                                <i class="fas fa-user-friends"></i> 50-100 attendees
+                            </div>
+                            <div class="type-stat">
+                                <i class="fas fa-clock"></i> Monthly
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="type-card animate__animated animate__fadeIn animate__delay-1s">
+                    <div class="type-img">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Industry Panels">
+                    </div>
+                    <div class="type-content">
+                        <h3>Industry Panels</h3>
+                        <p>Expert discussions on trending topics with Q&A sessions for audience engagement.</p>
+                        <div class="type-stats">
+                            <div class="type-stat">
+                                <i class="fas fa-user-friends"></i> 100-200 attendees
+                            </div>
+                            <div class="type-stat">
+                                <i class="fas fa-clock"></i> Bi-Monthly
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="type-card animate__animated animate__fadeIn animate__delay-2s">
+                    <div class="type-img">
+                        <img src="https://images.unsplash.com/photo-1431540015161-0bf868a2d407?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Founder Mixers">
+                    </div>
+                    <div class="type-content">
+                        <h3>Founder Mixers</h3>
+                        <p>Casual networking events for entrepreneurs to share experiences and build relationships.</p>
+                        <div class="type-stats">
+                            <div class="type-stat">
+                                <i class="fas fa-user-friends"></i> 30-50 attendees
+                            </div>
+                            <div class="type-stat">
+                                <i class="fas fa-clock"></i> Weekly
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Upcoming Events -->
+    <section class="upcoming-events" id="upcoming">
+        <div class="container">
+            <div class="text-center">
+                <h2>Upcoming Events</h2>
+                <p>Join our next networking opportunities</p>
+            </div>
+            
+            <div class="events-list">
+                <div class="event-item animate__animated animate__fadeIn">
+                    <div class="event-date">
+                        <div class="day">15</div>
+                        <div class="month">June</div>
+                    </div>
+                    <div class="event-details">
+                        <h3>Tech Startup Pitch Night</h3>
+                        <div class="event-meta">
+                            <div class="event-meta-item">
+                                <i class="fas fa-clock"></i> 6:00 PM - 9:00 PM
+                            </div>
+                            <div class="event-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> TIIC Innovation Center
+                            </div>
+                            <div class="event-meta-item">
+                                <i class="fas fa-users"></i> 12 Startups, 30 Investors
+                            </div>
+                        </div>
+                        <p>An evening of rapid-fire pitches from promising tech startups seeking funding and partnerships.</p>
+                        <a href="#" class="btn">Register Now</a>
+                    </div>
+                </div>
+                
+                <div class="event-item animate__animated animate__fadeIn animate__delay-1s">
+                    <div class="event-date">
+                        <div class="day">22</div>
+                        <div class="month">June</div>
+                    </div>
+                    <div class="event-details">
+                        <h3>AI & Machine Learning Panel</h3>
+                        <div class="event-meta">
+                            <div class="event-meta-item">
+                                <i class="fas fa-clock"></i> 4:00 PM - 6:30 PM
+                            </div>
+                            <div class="event-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> TIIC Auditorium
+                            </div>
+                            <div class="event-meta-item">
+                                <i class="fas fa-users"></i> 5 Industry Experts
+                            </div>
+                        </div>
+                        <p>Leading AI researchers and practitioners discuss the latest trends and business applications.</p>
+                        <a href="#" class="btn">Register Now</a>
+                    </div>
+                </div>
+                
+                <div class="event-item animate__animated animate__fadeIn animate__delay-2s">
+                    <div class="event-date">
+                        <div class="day">30</div>
+                        <div class="month">June</div>
+                    </div>
+                    <div class="event-details">
+                        <h3>Founder's Happy Hour</h3>
+                        <div class="event-meta">
+                            <div class="event-meta-item">
+                                <i class="fas fa-clock"></i> 5:30 PM - 8:00 PM
+                            </div>
+                            <div class="event-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> TIIC Rooftop Lounge
+                            </div>
+                            <div class="event-meta-item">
+                                <i class="fas fa-users"></i> Casual Networking
+                            </div>
+                        </div>
+                        <p>Unwind and connect with fellow entrepreneurs in a relaxed social setting.</p>
+                        <a href="#" class="btn">Register Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 50px;">
+                <a href="#" class="btn">View All Upcoming Events</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Past Events -->
+    <section class="past-events">
+        <div class="container">
+            <div class="text-center">
+                <h2>Past Event Highlights</h2>
+                <p>See what our community has been up to</p>
+            </div>
+            
+            <div class="past-events-grid">
+                <div class="past-event-card animate__animated animate__fadeIn">
+                    <div class="past-event-img">
+                        <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1412&q=80" alt="Annual Summit">
+                    </div>
+                    <div class="past-event-content">
+                        <span class="past-event-date">May 15, 2025</span>
+                        <h3>Annual Innovation Summit</h3>
+                        <p>Our flagship event featuring 50 speakers, 30 exhibitors, and 500+ attendees from across the tech ecosystem.</p>
+                        <div class="past-event-stats">
+                            <span><i class="fas fa-users"></i> 500+ Attendees</span>
+                            <span><i class="fas fa-handshake"></i> 120 Connections</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="past-event-card animate__animated animate__fadeIn animate__delay-1s">
+                    <div class="past-event-img">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="Women in Tech">
+                    </div>
+                    <div class="past-event-content">
+                        <span class="past-event-date">April 28, 2025</span>
+                        <h3>Women in Tech Breakfast</h3>
+                        <p>Inspiring stories and networking for women building careers in technology and entrepreneurship.</p>
+                        <div class="past-event-stats">
+                            <span><i class="fas fa-users"></i> 150 Attendees</span>
+                            <span><i class="fas fa-handshake"></i> 45 Mentorship Matches</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="past-event-card animate__animated animate__fadeIn animate__delay-2s">
+                    <div class="past-event-img">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Clean Tech">
+                    </div>
+                    <div class="past-event-content">
+                        <span class="past-event-date">March 10, 2025</span>
+                        <h3>Clean Tech Investor Day</h3>
+                        <p>15 sustainability-focused startups pitched to impact investors and corporate partners.</p>
+                        <div class="past-event-stats">
+                            <span><i class="fas fa-users"></i> 200 Attendees</span>
+                            <span><i class="fas fa-handshake"></i> $2M+ Deals Initiated</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 50px;">
+                <a href="#" class="btn">View Event Gallery</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section class="event-testimonials">
+        <div class="container">
+            <div class="text-center">
+                <h2>What Our Community Says</h2>
+                <p>Hear from attendees about their networking experiences</p>
+            </div>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial-slide active">
+                    <div class="testimonial-text">
+                        At TIIC's pitch night, I met the angel investor who became our first check. These events are game-changers for early-stage founders.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sarah Johnson">
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Founder, TechNova Solutions</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-slide">
+                    <div class="testimonial-text">
+                        As a corporate innovation lead, TIIC's networking events are my go-to for discovering cutting-edge startups to partner with.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
+                        </div>
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Innovation Director, GlobalTech</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-slide">
+                    <div class="testimonial-text">
+                        The founder mixers helped me build a support network of peers who understand the startup journey's challenges and triumphs.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Priya Patel">
+                        </div>
+                        <div class="author-info">
+                            <h4>Priya Patel</h4>
+                            <p>CEO, HealthTech AI</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-nav">
+                    <div class="testimonial-dot active" data-slide="0"></div>
+                    <div class="testimonial-dot" data-slide="1"></div>
+                    <div class="testimonial-dot" data-slide="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Expand Your Network?</h2>
+            <p>Join our next event and connect with innovators, investors, and industry leaders.</p>
+            
+            <div class="cta-btns">
+                <a href="#" class="btn">View Calendar</a>
+                <a href="#" class="btn btn-outline">Host an Event</a>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>About TIIC</h3>
+                    <p>The Technology & Innovation Incubation Center fosters technological advancement and entrepreneurship through comprehensive support programs.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="programs.html">Programs</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Programs</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Startup Hub</a></li>
+                        <li><a href="#">Internship Hub</a></li>
+                        <li><a href="#">Networking Events</a></li>
+                        <li><a href="#">Annual Summit</a></li>
+                        <li><a href="#">Collaborations</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Innovation Drive, Tech Park, Silicon Valley, CA 94025</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@tiic.org</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-links-bottom">
+                    <a href="#">About TIIC</a>
+                    <a href="#">Press Releases</a>
+                    <a href="#">Work with TIIC</a>
+                    <a href="#">Disclaimer</a>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Contact Us</a>
+                </div>
+                <p>Copyright © TIIC 2025 | Designed & Developed by TIIC</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Navigation scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Testimonial slider
+        const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+        const testimonialDots = document.querySelectorAll('.testimonial-dot');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            testimonialSlides.forEach(slide => slide.classList.remove('active'));
+            testimonialDots.forEach(dot => dot.classList.remove('active'));
+            
+            testimonialSlides[index].classList.add('active');
+            testimonialDots[index].classList.add('active');
+            currentSlide = index;
+        }
+        
+        testimonialDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showSlide(index));
+        });
+        
+        // Auto slide change
+        setInterval(() => {
+            let nextSlide = (currentSlide + 1) % testimonialSlides.length;
+            showSlide(nextSlide);
+        }, 5000);
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Intersection Observer for scroll animations
+        const animateElements = document.querySelectorAll('.animate__animated');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const animation = entry.target.getAttribute('class').split('animate__')[1].split(' ')[0];
+                    entry.target.classList.add(`animate__${animation}`);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        animateElements.forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About TIIC - Technology & Innovation Incubation Center</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Base Styles (consistent with home page) */
+        
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+        }
+        
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-center h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        
+        
+        /* About Hero Section */
+        .about-hero {
+            height: 60vh;
+            min-height: 500px;
+            background: linear-gradient(135deg, rgba(0, 86, 179, 0.8), rgba(0, 51, 102, 0.9)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            margin-top: 80px;
+        }
+        
+        .about-hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+        
+        .about-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .about-hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+        }
+        
+        /* Overview Section */
+        .overview {
+            background: var(--light);
+        }
+        
+        .overview-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .overview-img {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+            height: 500px;
+        }
+        
+        .overview-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .overview-img:hover img {
+            transform: scale(1.05);
+        }
+        
+        .overview-text h2 {
+            margin-bottom: 30px;
+        }
+        
+        .overview-features {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .feature-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+        
+        /* Founder Message */
+        .founder {
+            background: white;
+        }
+        
+        .founder-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .founder-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+            height: 400px;
+        }
+        
+        .founder-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .founder-message {
+            background: var(--light);
+            padding: 40px;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .founder-message:before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 5rem;
+            color: var(--primary);
+            opacity: 0.1;
+            font-family: serif;
+            line-height: 1;
+        }
+        
+        .founder-message p {
+            font-size: 1.1rem;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .founder-info {
+            margin-top: 30px;
+        }
+        
+        .founder-info h3 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+        
+        .founder-info p {
+            font-style: normal;
+            color: var(--gray);
+        }
+        
+        /* Leadership Section */
+        .leadership {
+            background: var(--light);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .leader-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .leader-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .leader-img {
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .leader-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .leader-card:hover .leader-img img {
+            transform: scale(1.1);
+        }
+        
+        .leader-info {
+            padding: 25px;
+        }
+        
+        .leader-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+        
+        .leader-info p.position {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Members Section */
+        .members {
+            background: white;
+        }
+        
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .member-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .member-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .member-logo {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .member-logo img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        
+        .member-card:hover .member-logo img {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        
+        .member-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .member-info p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Team Section */
+        .team {
+            background: var(--light);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .team-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .team-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .team-card:hover .team-img img {
+            transform: scale(1.1);
+        }
+        
+        .team-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .team-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+        
+        .team-info p {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        /* Partners Section */
+        .partners {
+            background: white;
+        }
+        
+        .partners-logos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .partner-logo {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        
+        .partner-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        
+        .partner-logo img {
+            max-height: 100%;
+            max-width: 150px;
+            object-fit: contain;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .overview-content,
+            .founder-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .overview-img {
+                height: 400px;
+                order: -1;
+            }
+            
+            .founder-img {
+                height: 300px;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .about-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .feature-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .feature-icon {
+                margin-bottom: 10px;
+            }
+            
+            .overview-features {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .about-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .about-hero p {
+                font-size: 1rem;
+            }
+            
+            .founder-message {
+                padding: 30px 20px;
+            }
+            
+            .partner-logo {
+                height: 60px;
+                width: 45%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation (consistent with home page) -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/40x40/0056b3/ffffff?text=TIIC" alt="TIIC Logo">
+                <h1>TIIC</h1>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                
+                <li class="dropdown active">
+                    <a href="about.html">About <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#overview">Overview</a>
+                        <a href="#founder">Founder Message</a>
+                        <a href="#leadership">Leadership</a>
+                        <a href="#members">TIIC Members</a>
+                        <a href="#team">TIIC Team</a>
+                        <a href="#partners">Partners</a>
+                    </div>
+                </li>
+                
+                <li class="dropdown">
+                    <a href="#">Programs <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#">Internship Hub</a>
+                        <a href="#">Startup Hub</a>
+                        <a href="#">Networking Events</a>
+                        <a href="#">Hackathons</a>
+                        <a href="#">Annual TIIC Summit</a>
+                    </div>
+                </li>
+                
+                <li><a href="#">Collaborations</a></li>
+                
+                <li class="dropdown">
+                    <a href="#">Media <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#">Events</a>
+                        <a href="#">News</a>
+                        <a href="#">Press Release</a>
+                        <a href="#">Gallery</a>
+                        <a href="#">Videos</a>
+                    </div>
+                </li>
+                
+                <li class="dropdown">
+                    <a href="#">Careers <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#">Join Us</a>
+                        <a href="#">Partner with us</a>
+                        <a href="#">Life with TIIC</a>
+                    </div>
+                </li>
+                
+                <li><a href="#">Resource Center</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- About Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-content">
+                <h1>About TIIC</h1>
+                <p>Discover the vision, leadership, and community behind the Technology & Innovation Incubation Center</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Overview Section -->
+    <section class="overview" id="overview">
+        <div class="container">
+            <div class="overview-content">
+                <div class="overview-text">
+                    <h2>Our Story</h2>
+                    <p>Founded in 2015, the Technology & Innovation Incubation Center (TIIC) has grown from a small initiative to a leading hub for technological innovation and entrepreneurship. Our journey has been marked by numerous success stories, groundbreaking research, and transformative collaborations.</p>
+                    <p>TIIC serves as a bridge between academia and industry, providing the resources, mentorship, and environment needed to turn innovative ideas into viable businesses and solutions that address real-world challenges.</p>
+                    
+                    <div class="overview-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h3>Innovation First</h3>
+                                <p>We prioritize cutting-edge technologies and disruptive ideas</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h3>Collaborative</h3>
+                                <p>Strong partnerships with industry and academia</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h3>Global Network</h3>
+                                <p>Connections with innovation hubs worldwide</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h3>Proven Impact</h3>
+                                <p>200+ startups incubated with $50M+ funding</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="overview-img">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="TIIC Team">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Founder Message Section -->
+    <section class="founder" id="founder">
+        <div class="container">
+            <div class="founder-content">
+                <div class="founder-img">
+                    <img src="../images/Sundeep_Kumar_Makthala.jpg" alt="Mr. Sundeep Kumar Makthala Founder">
+                </div>
+                
+                <div class="founder-message">
+                    <h2>Founder's Message</h2>
+                    <p>When I established TIIC a decade ago, I envisioned a place where brilliant minds could come together to solve the world's most pressing challenges through technology. Today, I'm proud to see that vision realized beyond my expectations.</p>
+                    <p>What makes TIIC special isn't just our state-of-the-art facilities or funding programs—it's our community. The collaboration between researchers, entrepreneurs, and industry leaders creates an ecosystem where innovation thrives organically.</p>
+                    <p>As we look to the future, our commitment remains steadfast: to empower the next generation of innovators and to continue being a catalyst for technological advancement that benefits society as a whole.</p>
+                    
+                    <div class="founder-info">
+                        <h3>Sundeep Kumar Makthala</h3>
+                        <p>Founder & Chairman, TIIC | Founder & Chairman, Tconsult</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Leadership Section -->
+    <section class="leadership" id="leadership">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Leadership</h2>
+                <p>The visionary leaders guiding TIIC's strategic direction and operations</p>
+            </div>
+            
+            <div class="leadership-grid">
+                <div class="leader-card animate__animated animate__fadeInUp">
+                    <div class="leader-img">
+                        <img src="../images/Bhagya_Makthala-removebg-preview.png" alt="Sarah Johnson">
+                    </div>
+                    <div class="leader-info">
+                        <h3>Bhagya Makthala</h3>
+                        <p class="position">Executive Director</p>
+                        <p>Former VP of Innovation at TechForward with 15+ years in tech incubation</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="leader-card animate__animated animate__fadeInUp animate__delay-1s">
+                    <div class="leader-img">
+                        <img src="../images/Sundeep_Makthala.jpg" alt="Dr. Robert Chen">
+                    </div>
+                    <div class="leader-info">
+                        <h3>Mr. Sundeep Kumar Makthala</h3>
+                        <p class="position">Founder & Chairman</p>
+                        <p>Technology visionary and serial entrepreneur with 15+ patents</p>
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com/in/sundeep-kumar-makthala-970a94182/?originalSubdomain=in"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="leader-card animate__animated animate__fadeInUp animate__delay-2s">
+                    <div class="leader-img">
+                        <img src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1467&q=80" alt="Michael Rodriguez">
+                    </div>
+                    <div class="leader-info">
+                        <h3>Michael Rodriguez</h3>
+                        <p class="position">Chief Technology Officer</p>
+                        <p>AI expert and former principal researcher at FutureTech Labs</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Members Section -->
+    <section class="members" id="members">
+        <div class="container">
+            <div class="section-header">
+                <h2>TIIC Members</h2>
+                <p>Our distinguished members who contribute to TIIC's vibrant innovation ecosystem</p>
+            </div>
+            
+            <div class="members-grid">
+                <div class="member-card animate__animated animate__fadeIn">
+                    <div class="member-logo">
+                        <img src="https://via.placeholder.com/150x60/ffffff/0056b3?text=TechNova" alt="TechNova">
+                    </div>
+                    <div class="member-info">
+                        <h3>TechNova Solutions</h3>
+                        <p>AI-powered enterprise software</p>
+                    </div>
+                </div>
+                
+                <div class="member-card animate__animated animate__fadeIn animate__delay-1s">
+                    <div class="member-logo">
+                        <img src="https://via.placeholder.com/150x60/ffffff/0056b3?text=GreenTech" alt="GreenTech">
+                    </div>
+                    <div class="member-info">
+                        <h3>GreenTech Innovations</h3>
+                        <p>Sustainable energy technologies</p>
+                    </div>
+                </div>
+                
+                <div class="member-card animate__animated animate__fadeIn animate__delay-2s">
+                    <div class="member-logo">
+                        <img src="https://via.placeholder.com/150x60/ffffff/0056b3?text=BioMedX" alt="BioMedX">
+                    </div>
+                    <div class="member-info">
+                        <h3>BioMedX</h3>
+                        <p>Revolutionary medical devices</p>
+                    </div>
+                </div>
+                
+                <div class="member-card animate__animated animate__fadeIn">
+                    <div class="member-logo">
+                        <img src="https://via.placeholder.com/150x60/ffffff/0056b3?text=QuantumLeap" alt="QuantumLeap">
+                    </div>
+                    <div class="member-info">
+                        <h3>QuantumLeap Computing</h3>
+                        <p>Next-gen quantum algorithms</p>
+                    </div>
+                </div>
+                
+                <div class="member-card animate__animated animate__fadeIn animate__delay-1s">
+                    <div class="member-logo">
+                        <img src="https://via.placeholder.com/150x60/ffffff/0056b3?text=NeuroLink" alt="NeuroLink">
+                    </div>
+                    <div class="member-info">
+                        <h3>NeuroLink Technologies</h3>
+                        <p>Brain-computer interfaces</p>
+                    </div>
+                </div>
+                
+                <div class="member-card animate__animated animate__fadeIn animate__delay-2s">
+                    <div class="member-logo">
+                        <img src="https://via.placeholder.com/150x60/ffffff/0056b3?text=AgriFuture" alt="AgriFuture">
+                    </div>
+                    <div class="member-info">
+                        <h3>AgriFuture</h3>
+                        <p>Smart agriculture solutions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="container">
+            <div class="section-header">
+                <h2>TIIC Team</h2>
+                <p>The dedicated professionals who make TIIC's operations possible</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-card animate__animated animate__fadeIn">
+                    <div class="team-img">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Emily Zhang">
+                    </div>
+                    <div class="team-info">
+                        <h3>Emily Zhang</h3>
+                        <p>Head of Incubation Programs</p>
+                    </div>
+                </div>
+                
+                <div class="team-card animate__animated animate__fadeIn animate__delay-1s">
+                    <div class="team-img">
+                        <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="David Wilson">
+                    </div>
+                    <div class="team-info">
+                        <h3>David Wilson</h3>
+                        <p>Lead Mentor - Clean Tech</p>
+                    </div>
+                </div>
+                
+                <div class="team-card animate__animated animate__fadeIn animate__delay-2s">
+                    <div class="team-img">
+                        <img src="../images/Dinesh_img.JPG" alt="Dinesh Paridala">
+                    </div>
+                    <div class="team-info">
+                        <h3>Dinesh Paridala</h3>
+                        <p>Head of Research Collaborations</p>
+                    </div>
+                </div>
+                
+                <div class="team-card animate__animated animate__fadeIn">
+                    <div class="team-img">
+                        <img src="https://images.unsplash.com/photo-1542190891-2093d38760f2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Marcus Johnson">
+                    </div>
+                    <div class="team-info">
+                        <h3>Marcus Johnson</h3>
+                        <p>Lead Mentor - AI & ML</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Partners Section -->
+    <section class="partners" id="partners">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Partners</h2>
+                <p>Global organizations that collaborate with us to drive innovation forward</p>
+            </div>
+            
+            <div class="partners-logos">
+                <div class="partner-logo">
+                    <img src="../images/WTITC.png" alt="GlobalTech">
+                </div>
+                <div class="partner-logo">
+                    <img src="../images/Tconsult.png" alt="FutureLabs">
+                </div>
+                <div class="partner-logo">
+                    <img src="../images/Thub.png" alt="UniInnovate">
+                </div>
+                <div class="partner-logo">
+                    <img src="../images/VoD.png" alt="TechFund">
+                </div>
+                <div class="partner-logo">
+                    <img src="../images/ExpandMe.png" alt="GreenFuture">
+                </div>
+                <div class="partner-logo">
+                    <img src="../images/Digithon.png" alt="AI Institute">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer (consistent with home page) -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>About TIIC</h3>
+                    <p>The Technology & Innovation Incubation Center fosters technological advancement and entrepreneurship through comprehensive support programs.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Programs</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Programs</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Startup Incubation</a></li>
+                        <li><a href="#">Internship Hub</a></li>
+                        <li><a href="#">Hackathons</a></li>
+                        <li><a href="#">Mentorship</a></li>
+                        <li><a href="#">Funding Opportunities</a></li>
+                        <li><a href="#">Research Collaborations</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Innovation Drive, Tech Park, Silicon Valley, CA 94025</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@tiic.org</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-links-bottom">
+                    <a href="#">About TIIC</a>
+                    <a href="#">Press Releases</a>
+                    <a href="#">Work with TIIC</a>
+                    <a href="#">Disclaimer</a>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Contact Us</a>
+                </div>
+                <p>Copyright © TIIC 2025 | Designed & Developed by TIIC</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Navigation scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Intersection Observer for scroll animations
+        const animateElements = document.querySelectorAll('.animate__animated');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const animation = entry.target.getAttribute('class').split('animate__')[1].split(' ')[0];
+                    entry.target.classList.add(`animate__${animation}`);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        animateElements.forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
